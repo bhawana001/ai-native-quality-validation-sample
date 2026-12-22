@@ -27,6 +27,7 @@ const LOCATIONS = [
   { city: 'Seoul', state: 'South Korea', country: 'South Korea' },
   { city: 'Ghaziabad', state: 'Uttar Pradesh', country: 'India' },
   { city: 'Delhi', state: 'Delhi', country: 'India' },
+  { city: 'Bangalore', state: 'Karnataka', country: 'India' },
 ];
 
 const SearchBar = ({ onSearch, initialFilters }: SearchBarProps) => {
@@ -106,7 +107,7 @@ const SearchBar = ({ onSearch, initialFilters }: SearchBarProps) => {
   const handleSearch = () => {
     const filters: SearchFilters = {};
     if (location) {
-      const cityMatch = location.split(',')[0].trim();
+      const cityMatch = location.split(',').slice(-1)[0].trim();
       filters.city = cityMatch;
     }
     if (totalGuests > 0) filters.guests = totalGuests;
